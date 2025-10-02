@@ -1,0 +1,232 @@
+/* 
+ * Testimonials Carousel Styles
+ * Author: [Your Name]
+ * Created: October 2025
+ * Note: Using Slick carousel for the rotating testimonials
+ */
+
+.testimonials-carousel-wrapper {
+  margin: 40px 0;
+  padding: 20px;
+  background: #f8f9fa; /* Light gray background */
+  border-radius: 10px;
+}
+
+.testimonials-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5em;
+  color: #333;
+  font-weight: 600;
+  /* TODO: Maybe add text shadow for better readability? */
+}
+
+.testimonials-carousel {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonial-slide {
+  padding: 0 15px;
+  outline: none;
+}
+
+.testimonial-content {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  text-align: center;
+  position: relative;
+  margin: 20px 0;
+  /* Smooth hover effects - took me a while to get this right */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Big quote mark - fancy touch */
+.testimonial-content::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 30px;
+  font-size: 4em;
+  color: #007cba;
+  font-family: Georgia, serif; /* Serif looks more elegant for quotes */
+  line-height: 1;
+}
+
+.testimonial-image {
+  margin-bottom: 20px;
+}
+
+.client-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #007cba;
+  margin: 0 auto;
+  display: block;
+}
+
+.testimonial-text {
+  color: #555;
+}
+
+.testimonial-quote {
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-style: italic;
+  color: #666;
+}
+
+.testimonial-rating {
+  margin: 15px 0;
+}
+
+.testimonial-rating .star {
+  font-size: 1.5em;
+  color: #ddd;
+  margin: 0 2px;
+  transition: color 0.3s ease;
+}
+
+.testimonial-rating .star.filled {
+  color: #ffc107;
+}
+
+.testimonial-author {
+  margin-top: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.client-name {
+  margin: 0 0 5px 0;
+  font-size: 1.2em;
+  font-weight: 600;
+  color: #333;
+}
+
+.client-details {
+  margin: 0;
+  color: #888;
+  font-size: 0.9em;
+}
+
+/* 
+ * Slick Carousel Customizations 
+ * Override default Slick styles to match our design
+ */
+.testimonials-carousel .slick-dots {
+  bottom: -50px; /* Move dots further down */
+}
+
+.testimonials-carousel .slick-dots li button:before {
+  font-size: 12px;
+  color: #007cba; /* Match our brand color */
+  opacity: 0.5;
+}
+
+.testimonials-carousel .slick-dots li.slick-active button:before {
+  opacity: 1;
+  color: #007cba;
+}
+
+.testimonials-carousel .slick-prev,
+.testimonials-carousel .slick-next {
+  width: 40px;
+  height: 40px;
+  z-index: 1;
+}
+
+.testimonials-carousel .slick-prev {
+  left: -50px;
+}
+
+.testimonials-carousel .slick-next {
+  right: -50px;
+}
+
+.testimonials-carousel .slick-prev:before,
+.testimonials-carousel .slick-next:before {
+  font-size: 40px;
+  color: #007cba;
+  opacity: 0.7;
+}
+
+.testimonials-carousel .slick-prev:hover:before,
+.testimonials-carousel .slick-next:hover:before {
+  opacity: 1;
+}
+
+/* Homepage testimonials section */
+#homepage-testimonials-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 60px 0;
+  margin: 40px 0;
+}
+
+#homepage-testimonials-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .testimonials-carousel .slick-prev,
+  .testimonials-carousel .slick-next {
+    display: none !important;
+  }
+
+  .testimonial-content {
+    padding: 20px;
+    margin: 10px 0;
+  }
+
+  .testimonials-title {
+    font-size: 2em;
+  }
+
+  .testimonial-quote {
+    font-size: 1em;
+  }
+
+  .client-photo {
+    width: 60px;
+    height: 60px;
+  }
+
+  #homepage-testimonials-section {
+    padding: 40px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonials-carousel-wrapper {
+    padding: 15px;
+    margin: 20px 0;
+  }
+
+  .testimonial-content {
+    padding: 15px;
+  }
+
+  .testimonials-title {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-content::before {
+    font-size: 3em;
+    top: -5px;
+    left: 20px;
+  }
+}
